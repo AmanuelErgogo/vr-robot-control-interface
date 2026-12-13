@@ -1,3 +1,0 @@
-# Safety
-
-Legacy research code, not a safety-certified controller. Do not run physical robot scripts without review by a qualified operator. Start in simulation. Use an accessible hardware emergency stop, clear workspace, conservative verified motion limits and independent collision protection. Verify addresses, units, frames, calibration, reset/home and gripper behavior. Require tested enable/deadman and stop-on-stale-input or connection loss; these protections have not been verified. Some scripts may move the robot during initialization. Do not rely on passthrough or software-only stops for personnel protection. Keep the robot network isolated.
