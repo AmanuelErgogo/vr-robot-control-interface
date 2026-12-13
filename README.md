@@ -6,6 +6,12 @@ Originally developed for Oculus Quest 2 and tested with xArm7 and NVIDIA Isaac S
 
 > Research prototype, release preparation. Recovered backend source is included; the Unity application and robot assets still require recovery. The recovered backend uses ROS 1 (rospy, Catkin), despite the original ROS2 poster title. No current hardware or simulator validation has been performed.
 
+## Demonstration and poster
+
+[Project page](https://sites.google.com/view/amanuel-ergogo/) · [Conference poster (PDF)](https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view) · [Original demo GIF](https://drive.google.com/file/d/14I1WckSbMrOLKT9wtKOhPjBQGU6gAcj1/view) · [Original demo video](https://drive.google.com/file/d/1nwyqu4Edr9mzGs6GiOoUu7gRyGqX64wy/view)
+
+The December 2023 entry on the project page presents the standalone VR robot interface. The poster is publicly shared. The original GIF (82 MB) and video (344 MB) currently require the owner's Google Drive access; these links are archival references pending a reviewed, compressed public media release. The source media have not been re-encoded or uploaded to this repository.
+
 ## Architecture
 
 ```mermaid
