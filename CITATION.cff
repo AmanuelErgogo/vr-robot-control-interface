@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository and specific revision."
+title: "VR Robot Control: A Standalone VR Interface for Robot Teleoperation and Imitation Learning Data Collection"
+type: software
+authors:
+  - family-names: Ergogo
+    given-names: Amanuel Tadesse
+repository-code: "https://github.com/AmanuelErgogo/vr-robot-control-interface"
+keywords:
+  - robot learning
+  - imitation learning
+  - demonstration collection
+  - robot teleoperation
+  - virtual reality
+  - mixed reality
+  - ROS
+  - Oculus Quest
+  - xArm7
+  - Isaac Sim
