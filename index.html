@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VR Robot Control — Teleoperation &amp; Demonstration Collection</title>
-<meta name="description" content="A Quest 2 interface for robot teleoperation and imitation learning demonstration collection in virtual and physical environments, with ROS, xArm7 and Isaac Sim.">
+<title>VR Robot Control — Unity App for Robot Teleoperation and Learning</title>
+<meta name="description" content="A standalone Unity application for Quest 2, providing VR teleoperation, passthrough interaction and ROS-connected robot demonstration collection.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VR Robot Control — Collect robot demonstrations with VR">
-<meta property="og:description" content="Two interaction modes, one ROS interface: immersive teleoperation and passthrough for physical robots.">
+<meta property="og:title" content="VR Robot Control — A Unity app for teaching robots">
+<meta property="og:description" content="One headset application for immersive and passthrough robot control, tested in simulation and on a physical manipulator.">
 <meta property="og:image" content="https://amanuelergogo.github.io/vr-robot-control-interface/assets/experiment.png">
 <meta name="theme-color" content="#f7f8f5">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -18,39 +18,51 @@
 main,footer{width:min(900px,calc(100% - 40px));margin:auto}a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.045em;font-weight:750}h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin-bottom:13px}h3{font-size:17px;margin-bottom:5px}p{margin-bottom:12px}.hero{text-align:center;padding:46px 0 0}.subtitle{max-width:690px;margin:15px auto;font-size:19px;color:var(--muted)}.authors{font-size:15px;font-weight:600;margin-bottom:3px}.affil{font-size:14px;color:var(--muted);margin-bottom:18px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:25px}.actions a{font-size:15px;font-weight:650}.demo iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#152c31}.demo figcaption,figcaption{font-size:13px;color:var(--muted);margin-top:8px}.demo figcaption{text-align:center}.section{padding:29px 0;border-top:1px solid var(--line)}.hero+.section{margin-top:30px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}.modes p{margin:0}.setup{display:block;width:100%;height:auto;border-radius:5px}.flow{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 0;margin:8px 0 12px;border-block:1px solid var(--line);font-weight:650;text-align:center}.flow span{flex:1}.flow i{font-style:normal;color:var(--muted);font-weight:400}.flow small{font-size:13px;display:block;font-weight:400;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}.status{font-size:14px;color:var(--muted);margin:13px 0 0}.citation-box{border:1px solid var(--line);border-radius:5px;background:#f7f8f7;margin-top:12px}.codebar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}button{font:inherit;color:var(--accent);background:white;border:1px solid #bbc9c4;border-radius:4px;padding:4px 9px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}#copy-status:not(:empty){display:block;padding:0 14px 8px;font-size:12px}footer{padding:18px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}footer p{margin:0 0 6px}
 @media(max-width:560px){main,footer{width:calc(100% - 32px)}.hero{padding-top:30px}.subtitle{font-size:17px}.modes{grid-template-columns:1fr;gap:14px}.flow{flex-direction:column;gap:5px}.flow i{font-size:0}.flow i:after{content:"↕";font-size:19px}.section{padding:23px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
  .demo video{display:block;width:100%;height:auto;border-radius:4px}.demo [hidden]{display:none!important}
+
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.feature-grid p{margin:0}.rates{margin:21px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}.rates span{margin:0 8px;color:var(--muted)}.rates+.status{margin-top:3px}.app-flow{max-width:680px;margin:22px auto 12px;text-align:center}.app-core{border:1px solid #87b3a9;background:#f2f7f5;border-radius:5px;padding:16px 12px}.app-core strong{font-size:19px;color:var(--accent)}.app-flow small{display:block;color:var(--muted);font-size:13px;font-weight:400}.flow-arrow{color:var(--muted);font-size:22px;line-height:1.4}.ros-layer{border:1px solid var(--line);border-radius:5px;padding:10px}.test-platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.test-platforms>div{border:1px solid var(--line);border-radius:5px;padding:12px}.test-platforms strong{font-size:15px}@media(max-width:560px){.feature-grid{grid-template-columns:1fr;gap:14px}.test-platforms{gap:8px}.test-platforms small{font-size:12px}}
 </style>
 </head>
 <body>
 <main id="main">
 <header class="hero">
 <h1>VR Robot Control</h1>
-<p class="subtitle">A standalone VR interface for robot teleoperation and imitation learning demonstration collection in simulation and on physical robots.</p>
+<p class="subtitle">A standalone Unity application for Meta Quest 2 that lets users control robots in VR or passthrough and collect demonstrations for imitation learning through a ROS interface.</p>
 <p class="authors">Amanuel Ergogo · Diego Dall’Alba · Przemyslaw Korzeniowski</p>
-<p class="affil">Sano Centre for Computational Personalized Medicine · 2023</p>
-<nav class="actions" aria-label="Project resources"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">GitHub</a><a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">Research poster</a><a href="#cite">Citation</a></nav>
-<figure class="demo" id="demo"><video id="task-collage" aria-label="Four simultaneous demonstrations: real-time control, pick and place, stacking, insertion" loop muted playsinline controls preload="metadata" hidden><source src="assets/vr-robot-collage-realtime.mp4" type="video/mp4"></video><div id="full-demo-fallback"><iframe title="VR Robot Control demonstration" src="https://www.youtube-nocookie.com/embed/nnZ88tiQztM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption id="demo-caption">VR control and physical xArm7 manipulation. <a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Watch the full video.</a></figcaption></figure><script>(()=>{const v=document.getElementById('task-collage'),f=document.getElementById('full-demo-fallback'),c=document.getElementById('demo-caption');const show=()=>{v.hidden=false;f.hidden=true;c.firstChild.textContent='Physical xArm7 demonstrations (selected clips accelerated). ';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});};v.addEventListener('loadeddata',show,{once:true});if(v.readyState>=2)show();v.addEventListener('error',()=>{v.hidden=true;f.hidden=false;});})();</script>
+<p class="affil">Sano Centre for Computational Personalized Medicine</p>
+<nav class="actions" aria-label="Project resources"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Source code</a><a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">Research poster</a><a href="#cite">Citation</a></nav>
+<figure class="demo" id="demo"><video id="task-collage" aria-label="Four simultaneous demonstrations: real-time control, pick and place, stacking, insertion" loop muted playsinline controls preload="metadata" hidden><source src="assets/vr-robot-collage-realtime.mp4" type="video/mp4"></video><div id="full-demo-fallback"><iframe title="VR Robot Control demonstration" src="https://www.youtube-nocookie.com/embed/nnZ88tiQztM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption id="demo-caption">Demonstration of the Unity-based VR interface. <a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Watch the full video.</a></figcaption></figure><script>(()=>{const v=document.getElementById('task-collage'),f=document.getElementById('full-demo-fallback'),c=document.getElementById('demo-caption');const show=()=>{v.hidden=false;f.hidden=true;c.firstChild.textContent='Interface-controlled manipulation demonstrations (selected clips accelerated). ';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});};v.addEventListener('loadeddata',show,{once:true});if(v.readyState>=2)show();v.addEventListener('error',()=>{v.hidden=true;f.hidden=false;});})();</script>
 </header>
 <section class="section" id="modes">
-<h2>Two interaction modes</h2>
-<div class="modes"><div><h3>VR teleoperation</h3><p>Control the robot through a virtual representation of its workspace.</p></div><div><h3>Passthrough</h3><p>See the physical robot through the headset while demonstrating or supervising tasks.</p></div></div>
-<figure><img class="setup" src="assets/digital-twin.png" width="1902" height="984" alt="Physical pick-and-place experiment with an inset of the virtual workspace." loading="lazy"><figcaption>Physical robot task and corresponding virtual workspace.</figcaption></figure>
+<h2>One app, two interaction modes</h2>
+<div class="modes"><div><h3>VR teleoperation</h3><p>Control a robot through an immersive virtual workspace with a synchronized digital twin for visual feedback.</p></div><div><h3>Passthrough</h3><p>View the physical workspace through the headset while using the same controller-based interface to interact with the robot.</p></div></div>
+<figure><img class="setup" src="assets/digital-twin.png" width="1902" height="984" alt="Physical workspace with an inset of the virtual robot environment displayed by the Unity application." loading="lazy"><figcaption>The physical workspace and its virtual representation in the Unity interface.</figcaption></figure>
+</section>
+<section class="section" id="features">
+<h2>Interface features</h2>
+<div class="feature-grid">
+<div><h3>Real-time control</h3><p>Map tracked controller motion to robot commands and use controller inputs to open and close the gripper.</p></div>
+<div><h3>Visual feedback</h3><p>Observe robot motion in a synchronized 3D environment or directly through headset passthrough.</p></div>
+<div><h3>ROS connectivity</h3><p>Stream controller positions, orientations and button inputs to robot-specific backends through ROS messages.</p></div>
+<div><h3>Demonstration collection</h3><p>Use the interface to provide human demonstrations; the accompanying collector stores robot observations and actions as HDF5 episodes.</p></div>
+</div>
+<p class="rates"><strong>60 Hz</strong> control <span aria-hidden="true">·</span> <strong>30 Hz</strong> visual feedback</p><p class="status">Original system rates; not rebenchmarked in the recovered release.</p>
 </section>
 <section class="section" id="system">
-<h2>System</h2>
-<div class="flow" aria-label="Quest 2 Unity frontend communicates through ROS with Isaac Sim or the physical xArm7 robot."><span>Quest 2 / Unity<small>Headset interface</small></span><i aria-hidden="true">↔</i><span>ROS<small>Commands and feedback</small></span><i aria-hidden="true">↔</i><span>Isaac Sim / Orbit · xArm7<small>Simulation and physical robot</small></span></div>
-<p>Record physical robot observations and actions as HDF5 demonstration episodes for imitation learning.</p>
-<p class="status">The diagram describes the original system. The recovered backend uses ROS 1; the original poster describes ROS 2.</p>
+<h2>One interface, two environments</h2>
+<p>The Unity application separates headset interaction from robot-specific execution through a ROS communication layer.</p>
+<div class="app-flow" aria-label="Unity app on Quest 2 connects through ROS to simulation and physical robot backends."><div class="app-core"><strong>Unity VR application</strong><small>Quest 2 · VR / passthrough · controller input</small></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="ros-layer"><strong>ROS interface</strong><small>Commands and feedback</small></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="test-platforms"><div><strong>Simulation</strong><small>NVIDIA Isaac Sim / Orbit</small></div><div><strong>Physical robot</strong><small>7-DoF UFACTORY xArm 7</small></div></div></div>
+<p class="status">The original simulation integration used <a href="https://isaac-orbit.github.io/">Isaac Orbit</a>, the predecessor of Isaac Lab. Modern Isaac Lab compatibility has not been revalidated.</p>
 </section>
 <section class="section" id="research">
-<h2>Research</h2>
-<p>The interface was used to study demonstration collection and human intervention during autonomous robot execution. In the original bottle pick-and-place experiment, human–agent collaboration achieved 93.33% task success and approximately 71% hands-free supervision time.</p>
-<p><a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">Original conference poster</a> · <a href="https://github.com/AmanuelErgogo/hilotel">Related HiLoTEL research</a></p>
+<h2>Experimental demonstrations</h2>
+<p>The application was tested in simulation and on a physical 7-DoF manipulator. The physical demonstrations above show real-time motion control and three manipulation task types: pick and place, stacking, and insertion.</p>
+<p>The original research also compared VR teleoperation and passthrough for bottle pick-and-place with distractor objects. See the <a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">research poster</a> for the experimental protocol and results.</p>
 </section>
 <section class="section" id="resources">
-<h2>Software</h2>
-<p>Explore the recovered source and documentation.</p>
-<div class="links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Repository</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/setup.md">Setup</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/ros-interface.md">ROS interface</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/datasets.md">Data collection</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/frontend/README.md">Quest frontend</a></div>
-<p class="status"><strong>Current status:</strong> Legacy research prototype. Unity frontend, robot assets, licensing and reproducibility validation are pending. See the <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/release-checklist.md">release checklist</a> and <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/safety.md">safety notes</a> before reuse.</p>
+<h2>Application and integration</h2>
+<p>Explore the Unity project archive, ROS message interface and demonstration collection tools.</p>
+<div class="links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/frontend/README.md">Unity application</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/ros-interface.md">ROS interface</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/datasets.md">Data collection</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/setup.md">Setup</a></div>
+<p class="status"><strong>Release status:</strong> The original Unity application is archived; its source and build have not yet been recovered into this repository. The recovered backend uses ROS 1, although the original poster describes ROS 2. Licensing and reproducibility validation are pending. See the <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/release-checklist.md">release checklist</a> and <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/safety.md">safety notes</a>.</p>
 </section>
 <section class="section" id="cite">
 <h2>Citation</h2>
