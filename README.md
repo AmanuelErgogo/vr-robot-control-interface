@@ -1,16 +1,31 @@
 # VR Robot Control
 
-**Standalone virtual reality and mixed-reality interface for robot teleoperation and imitation learning demonstration collection.**
+A standalone Unity application for Meta Quest 2, designed for robot teleoperation and imitation learning demonstration collection through ROS.
 
-Originally developed for Oculus Quest 2 and tested with xArm7 and NVIDIA Isaac Sim / Isaac Orbit. Two historical interaction modes: immersive teleoperation through a synchronized digital twin, and passthrough (see-through) interaction with a physical robot.
+[Project page](https://amanuelergogo.github.io/vr-robot-control-interface/) · [Research poster](https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view) · [Full video](https://www.youtube.com/watch?v=nnZ88tiQztM)
 
-> Research prototype, release preparation. Recovered backend source is included; the Unity application and robot assets still require recovery. The recovered backend uses ROS 1 (rospy, Catkin), despite the original ROS2 poster title. No current hardware or simulator validation has been performed.
+## Demonstration
+
+[Watch the video collage](https://amanuelergogo.github.io/vr-robot-control-interface/#demo) (looping preview) · [MP4](https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/gh-pages/assets/vr-robot-collage-realtime.mp4)
+
+Real-time control, pick and place, stacking, and insertion.
+
+## Features
+
+- VR teleoperation and passthrough interaction.
+- Controller-based robot motion and gripper control.
+- 60 Hz nominal control and 30 Hz reported visual feedback.
+- ROS messaging and HDF5 demonstration collection through the accompanying backend.
+
+Tested with NVIDIA Isaac Sim / Orbit (predecessor of Isaac Lab) and a physical 7-DoF UFACTORY xArm 7. Newer Isaac Lab versions have not been validated.
+
+> Research prototype: the Unity project is archived and its source and build have not yet been recovered into this repository. The recovered backend uses ROS 1; the original poster describes ROS 2. Licensing and reproducibility validation are pending.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  VR["Quest 2: VR / passthrough"] <-->|Unity ROS TCP| ROS["ROS messages"]
+  VR["Unity app on Quest 2: VR / passthrough"] <-->|Unity ROS TCP| ROS["ROS messages"]
   ROS <--> SIM["Isaac Orbit"]
   ROS <--> ARM["xArm7"]
   ARM --> DATA["HDF5 demonstrations"]
@@ -40,8 +55,6 @@ This is the intended historical architecture; frontend feedback and both modes n
 ## Research and citation
 
 Original poster (author-reported): *A Standalone ROS2-Based Virtual Reality Environment for Interacting and Teaching Robots through Imitation Learning*, IEEE UK and Ireland RAS Chapter Conference, Sheffield, UK, December 2023. Full bibliographic details remain to be confirmed.
-
-Related downstream learning experiments: [HiLoTEL](https://github.com/AmanuelErgogo/hilotel).
 
 If you use this software, cite the repository and specific commit. See [CITATION.cff](CITATION.cff).
 
