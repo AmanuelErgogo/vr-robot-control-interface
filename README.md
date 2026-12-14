@@ -2,7 +2,7 @@
 
 A standalone Unity application for Meta Quest 2, designed for robot teleoperation and imitation learning demonstration collection through ROS.
 
-[Project page](https://amanuelergogo.github.io/vr-robot-control-interface/) · [Research poster](https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view) · [Full video](https://www.youtube.com/watch?v=nnZ88tiQztM)
+[Project page](https://amanuelergogo.github.io/vr-robot-control-interface/) · [Poster](docs/poster.pdf) · [Unity archive](https://drive.google.com/file/d/1gZa7_dySmAk8ESBnknzpR6EvUyLL3YCg/view?usp=sharing) · [Full video](https://www.youtube.com/watch?v=nnZ88tiQztM)
 
 ## Demonstration
 
@@ -17,7 +17,7 @@ Real-time control, pick and place, stacking, and insertion.
 - 60 Hz nominal control and 30 Hz reported visual feedback.
 - ROS messaging and HDF5 demonstration collection through the accompanying backend.
 
-Tested with NVIDIA Isaac Sim / Orbit (predecessor of Isaac Lab) and a physical 7-DoF UFACTORY xArm 7. Newer Isaac Lab versions have not been validated.
+Tested with NVIDIA Isaac Sim / Orbit (predecessor of Isaac Lab) and a physical 7-DoF UFACTORY xArm 7. 
 
 > Research prototype: the Unity project is archived and its source and build have not yet been recovered into this repository. The recovered backend uses ROS 1; the original poster describes ROS 2. Licensing and reproducibility validation are pending.
 
@@ -54,7 +54,7 @@ This is the intended historical architecture; frontend feedback and both modes n
 
 ## Research and citation
 
-Original poster (author-reported): *A Standalone ROS2-Based Virtual Reality Environment for Interacting and Teaching Robots through Imitation Learning*, IEEE UK and Ireland RAS Chapter Conference, Sheffield, UK, December 2023. Full bibliographic details remain to be confirmed.
+Presented at the IEEE UK & Ireland Robotics and Automation Society (RAS) Chapter Conference. [Original poster (PDF)](docs/poster.pdf).
 
 If you use this software, cite the repository and specific commit. See [CITATION.cff](CITATION.cff).
 
