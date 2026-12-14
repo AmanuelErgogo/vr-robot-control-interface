@@ -26,43 +26,37 @@ main,footer{width:min(900px,calc(100% - 40px));margin:auto}a{color:var(--accent)
 <main id="main">
 <header class="hero">
 <h1>VR Robot Control</h1>
-<p class="subtitle">A standalone Unity application for Meta Quest 2 that lets users control robots in VR or passthrough and collect demonstrations for imitation learning through a ROS interface.</p>
+<p class="subtitle">A standalone Unity application for robot teleoperation and imitation learning demonstration collection on Meta Quest 2.</p>
 <p class="authors">Amanuel Ergogo · Diego Dall’Alba · Przemyslaw Korzeniowski</p>
 <p class="affil">Sano Centre for Computational Personalized Medicine</p>
 <nav class="actions" aria-label="Project resources"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Source code</a><a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">Research poster</a><a href="#cite">Citation</a></nav>
-<figure class="demo" id="demo"><video id="task-collage" aria-label="Four simultaneous demonstrations: real-time control, pick and place, stacking, insertion" loop muted playsinline controls preload="metadata" hidden><source src="assets/vr-robot-collage-realtime.mp4" type="video/mp4"></video><div id="full-demo-fallback"><iframe title="VR Robot Control demonstration" src="https://www.youtube-nocookie.com/embed/nnZ88tiQztM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption id="demo-caption">Demonstration of the Unity-based VR interface. <a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Watch the full video.</a></figcaption></figure><script>(()=>{const v=document.getElementById('task-collage'),f=document.getElementById('full-demo-fallback'),c=document.getElementById('demo-caption');const show=()=>{v.hidden=false;f.hidden=true;c.firstChild.textContent='Interface-controlled manipulation demonstrations (selected clips accelerated). ';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});};v.addEventListener('loadeddata',show,{once:true});if(v.readyState>=2)show();v.addEventListener('error',()=>{v.hidden=true;f.hidden=false;});})();</script>
+<figure class="demo" id="demo"><video id="task-collage" aria-label="Four simultaneous demonstrations: real-time control, pick and place, stacking, insertion" loop muted playsinline controls preload="metadata" hidden><source src="assets/vr-robot-collage-realtime.mp4" type="video/mp4"></video><div id="full-demo-fallback"><iframe title="VR Robot Control demonstration" src="https://www.youtube-nocookie.com/embed/nnZ88tiQztM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption id="demo-caption">Demonstration of the Unity-based VR interface. <a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Watch the full video.</a></figcaption></figure><script>(()=>{const v=document.getElementById('task-collage'),f=document.getElementById('full-demo-fallback'),c=document.getElementById('demo-caption');const show=()=>{v.hidden=false;f.hidden=true;c.firstChild.textContent='Real-time control, pick and place, stacking and insertion (selected clips accelerated). ';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});};v.addEventListener('loadeddata',show,{once:true});if(v.readyState>=2)show();v.addEventListener('error',()=>{v.hidden=true;f.hidden=false;});})();</script>
 </header>
 <section class="section" id="modes">
 <h2>One app, two interaction modes</h2>
-<div class="modes"><div><h3>VR teleoperation</h3><p>Control a robot through an immersive virtual workspace with a synchronized digital twin for visual feedback.</p></div><div><h3>Passthrough</h3><p>View the physical workspace through the headset while using the same controller-based interface to interact with the robot.</p></div></div>
-<figure><img class="setup" src="assets/digital-twin.png" width="1902" height="984" alt="Physical workspace with an inset of the virtual robot environment displayed by the Unity application." loading="lazy"><figcaption>The physical workspace and its virtual representation in the Unity interface.</figcaption></figure>
+<div class="modes"><div><h3>VR teleoperation</h3><p>Control robots in an immersive virtual workspace.</p></div><div><h3>Passthrough</h3><p>Control robots while viewing the physical workspace through the headset.</p></div></div>
+
 </section>
 <section class="section" id="features">
 <h2>Interface features</h2>
 <div class="feature-grid">
-<div><h3>Real-time control</h3><p>Map tracked controller motion to robot commands and use controller inputs to open and close the gripper.</p></div>
-<div><h3>Visual feedback</h3><p>Observe robot motion in a synchronized 3D environment or directly through headset passthrough.</p></div>
-<div><h3>ROS connectivity</h3><p>Stream controller positions, orientations and button inputs to robot-specific backends through ROS messages.</p></div>
-<div><h3>Demonstration collection</h3><p>Use the interface to provide human demonstrations; the accompanying collector stores robot observations and actions as HDF5 episodes.</p></div>
+<div><h3>Real-time control</h3><p>Controller-based motion and gripper control at a nominal 60 Hz.</p></div>
+<div><h3>Visual feedback</h3><p>Synchronized 3D robot visualization at a reported 30 Hz.</p></div>
+<div><h3>ROS interface</h3><p>Controller poses and button inputs for robot-specific backends.</p></div>
+<div><h3>Demonstration collection</h3><p>Record robot observations and actions with the accompanying HDF5 collector.</p></div>
 </div>
-<p class="rates"><strong>60 Hz</strong> control <span aria-hidden="true">·</span> <strong>30 Hz</strong> visual feedback</p><p class="status">Original system rates; not rebenchmarked in the recovered release.</p>
 </section>
 <section class="section" id="system">
-<h2>One interface, two environments</h2>
-<p>The Unity application separates headset interaction from robot-specific execution through a ROS communication layer.</p>
-<div class="app-flow" aria-label="Unity app on Quest 2 connects through ROS to simulation and physical robot backends."><div class="app-core"><strong>Unity VR application</strong><small>Quest 2 · VR / passthrough · controller input</small></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="ros-layer"><strong>ROS interface</strong><small>Commands and feedback</small></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="test-platforms"><div><strong>Simulation</strong><small>NVIDIA Isaac Sim / Orbit</small></div><div><strong>Physical robot</strong><small>7-DoF UFACTORY xArm 7</small></div></div></div>
-<p class="status">The original simulation integration used <a href="https://isaac-orbit.github.io/">Isaac Orbit</a>, the predecessor of Isaac Lab. Modern Isaac Lab compatibility has not been revalidated.</p>
-</section>
-<section class="section" id="research">
-<h2>Experimental demonstrations</h2>
-<p>The application was tested in simulation and on a physical 7-DoF manipulator. The physical demonstrations above show real-time motion control and three manipulation task types: pick and place, stacking, and insertion.</p>
-<p>The original research also compared VR teleoperation and passthrough for bottle pick-and-place with distractor objects. See the <a href="https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view">research poster</a> for the experimental protocol and results.</p>
+<h2>Tested in simulation and reality</h2>
+<div class="app-flow" aria-label="Unity application on Quest 2 connects via ROS to simulation and physical robot backends."><div class="app-core"><strong>Unity VR application</strong><small>Quest 2 · VR / passthrough</small></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="ros-layer"><strong>ROS interface</strong></div><div class="flow-arrow" aria-hidden="true">↕</div><div class="test-platforms"><div><strong>Simulation</strong><small>Isaac Sim / Orbit</small></div><div><strong>Physical robot</strong><small>7-DoF UFACTORY xArm 7</small></div></div></div>
+<p>Demonstrated on three physical manipulation task types: pick and place, stacking, and insertion.</p>
+<p class="status">Original simulation tests used Orbit (now Isaac Lab); newer versions have not been validated.</p>
 </section>
 <section class="section" id="resources">
 <h2>Application and integration</h2>
-<p>Explore the Unity project archive, ROS message interface and demonstration collection tools.</p>
+<p></p>
 <div class="links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/frontend/README.md">Unity application</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/ros-interface.md">ROS interface</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/datasets.md">Data collection</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/setup.md">Setup</a></div>
-<p class="status"><strong>Release status:</strong> The original Unity application is archived; its source and build have not yet been recovered into this repository. The recovered backend uses ROS 1, although the original poster describes ROS 2. Licensing and reproducibility validation are pending. See the <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/release-checklist.md">release checklist</a> and <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/safety.md">safety notes</a>.</p>
+<p class="status">Research prototype: Unity project recovery, licensing and validation are pending. The recovered backend uses ROS 1. See <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/release-checklist.md">release status</a> and <a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/safety.md">safety notes</a>.</p>
 </section>
 <section class="section" id="cite">
 <h2>Citation</h2>
